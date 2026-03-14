@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Panel Admin{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/diseño.css' %}">
+</head>
+<body>
+
+<nav class="top-navigation">
+    <ul class="menu-principal">
+        <li><a href="{% url 'panel_admin' %}">🏠IMCUFIDE-CARBONPLAY </a></li>
+        <li><a href="{% url 'admin_tabla' %}">📈Resultados</a></li>
+        
+        <li>
+            <a href=" https://s2p4rdk9-8000.use2.devtunnels.ms/convocatorias/admin/create/ ">✍️Convocatorias</a>
+            <a href="https://qz3w4ctm-3000.use2.devtunnels.ms/">🧾Registro</a>
+        </li>
+        <li><a href="{% url 'logout' %}">🚪Salir</a></li>
+
+    </ul>
+</nav>
+
+<main class="contenido">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

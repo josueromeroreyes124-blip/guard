@@ -1,0 +1,90 @@
+{% extends 'extras/nav.html' %}
+{% load static %}
+
+{% block pag %}
+<link rel="stylesheet" href="{% static 'css/diseño.css' %}">
+
+<div class="contenido">
+
+    <div class="subtitulo">Tabla de posiciones</div>
+
+    <!-- FILTROS -->
+    <form method="get" class="opciones">
+
+        <select name="deporte">
+            <option value="">Seleccione Deporte</option>
+            {% for d in deportes %}
+                <option value="{{ d.iddeporte }}"
+                    {% if request.GET.deporte == d.iddeporte|stringformat:"s" %}selected{% endif %}>
+                    {{ d.nombredeporte }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="categoria">
+            <option value="">Seleccione Rama</option>
+            {% for c in categorias %}
+                <option value="{{ c.id }}"
+                    {% if request.GET.categoria == c.id|stringformat:"s" %}selected{% endif %}>
+                    {{ c.nombrecategoria }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="rama">
+            <option value="">Seleccione Categoria</option>
+            {% for r in ramas %}
+                <option value="{{ r.id }}"
+                    {% if request.GET.rama == r.id|stringformat:"s" %}selected{% endif %}>
+                    {{ r.nombrerama }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn-filtrar">Filtrar</button>
+        <button type="submit" name="exportar" value="excel" class="btn-excel">
+          Exportar Excel
+        </button>
+    </form>
+
+    <!-- TABLA -->
+    <div class="table-container">
+        <table class="mytable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Equipo</th>
+                    <th>JJ</th>
+                    <th>JG</th>
+                    <th>JP</th>
+                    <th>G A F</th>
+                    <th>G EN C</th>
+                    <th>DIF</th>
+                    <th>Puntos</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in tabla %}
+                <tr>
+                    <td>{{ e.posicion }}</td>
+                    <td>{{ e.equipo }}</td>
+                    <td>{{ e.jj }}</td>
+                    <td>{{ e.jg }}</td>
+                    <td>{{ e.jp }}</td>
+                    <td>{{ e.gaf }}</td>
+                    <td>{{ e.gc }}</td>
+                    <td>{{ e.dif }}</td>
+                    <td>{{ e.puntos }}</td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">No hay equipos para mostrar</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

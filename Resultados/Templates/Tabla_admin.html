@@ -1,0 +1,56 @@
+{% extends 'extras/nav.html' %}
+{% load static %}
+
+{% block pag %}
+<link rel="stylesheet" href="{% static 'css/diseño.css' %}">
+<div class="table-container">
+    <table class="mytable">
+        <thead>
+            <tr>
+                <th>Equipo</th>
+                <th>JJ</th>
+                <th>JG</th>
+                <th>JP</th>
+                <th>G A F</th>
+                <th>G EN C</th>
+                <th>DIF</th>
+                <th>Puntos</th>
+                <th>Acciones</th> <!-- Columna para botones -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in tabla %}
+            <tr>
+                <td>{{ e.equipo }}</td>
+                <td>{{ e.jj }}</td>
+                <td>{{ e.jg }}</td>
+                <td>{{ e.jp }}</td>
+                <td>{{ e.gaf }}</td>
+                <td>{{ e.gc }}</td>
+                <td>{{ e.dif }}</td>
+                <td>{{ e.puntos }}</td>
+                <td>
+                    <!-- Botón Editar estadísticas -->
+                    <a href="{% url 'editar_estadisticas' e.id %}" class="btn-editar">Editar</a>
+
+                    <!-- Botón Eliminar equipo -->
+                    <form method="post" action="{% url 'eliminar_equipo' e.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-eliminar"
+                            onclick="return confirm('¿Estás seguro que quieres eliminar todos los datos de este equipo?');">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9">No hay equipos para mostrar</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% include 'extras/footer.html' %}
+{% endblock %}

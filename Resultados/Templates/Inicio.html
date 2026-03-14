@@ -1,0 +1,202 @@
+{% extends 'extras/nav.html' %}
+{% load static %}
+
+{% block pag %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>IMCUFIDE Villa del Carbón</title>
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="{% static 'css/diseño.css' %}">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="portada">
+
+  <!-- CARRUSEL -->
+  <div class="carrusel">
+    <img src="{% static 'omg.jpg' %}" class="slide">
+    <img src="{% static 'omg8.jpg' %}" class="slide">
+    <img src="{% static 'omg9.jpg' %}" class="slide">
+    <img src="{% static 'omg10.jpg' %}" class="slide">
+  </div>
+
+  <!-- INSTITUCIÓN -->
+  <section class="institucion">
+    <img src="{% static 'logo-imcufide.jpg' %}" class="logo">
+
+    <div class="info">
+      <h1>Instituto Municipal de Cultura Física y Deporte<br>Villa del Carbón</h1>
+      <p class="lema">“Impulsando el deporte, fortaleciendo la comunidad”</p>
+      <p class="anio">Fundado en 2010</p>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <h2 class="subtitulo">Funcionalidades del sistema</h2>
+
+  <section class="funcionalidades">
+
+
+    <a href="https://f1hskzq6-9000.usw3.devtunnels.ms/" class="card-link">
+      <div class="card">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h3>Calendario</h3>
+      </div>
+    </a>
+
+    <a href="{% url 'TablaInicio' %}" class="card-link">
+      <div class="card">
+        <i class="fa-solid fa-table-list"></i>
+        <h3>Resultados</h3>
+      </div>
+    </a>
+
+    <a href="https://s2p4rdk9-8000.use2.devtunnels.ms/convocatorias/" class="card-link">
+    <div class="card">
+      <i class="fa-solid fa-clipboard-list"></i>
+      <h3>Convocatorias</h3>
+    </div>
+  </a>
+
+  <a href="https://qz3w4ctm-4000.use2.devtunnels.ms" class="card-link">
+    <div class="card">
+      <i class="fa-solid fa-user-plus"></i>
+      <h3>Registro</h3>
+    </div>
+  </a>
+
+  <a href="https://ljbr0kj8-8000.usw3.devtunnels.ms/" class="card-link">
+    <div class="card">
+      <i class="fa-solid fa-circle-question"></i>
+      <h3>Ayuda</h3>
+    </div>
+  </a>
+  </section>
+
+  <!-- SOBRE IMCUFIDE -->
+  <section class="sobre-imcufide">
+    <h2 class="subtitulo">IMCUFIDE Villa del Carbón</h2>
+
+    <p class="descripcion-general">
+      El Instituto Municipal de Cultura Física y Deporte de Villa del Carbón (IMCUFIDE)
+      es el organismo encargado de planear, promover y coordinar las actividades
+      deportivas en el municipio, fortaleciendo el bienestar físico, social y comunitario.
+    </p>
+
+    <div class="contenido-imcufide">
+
+      <div class="bloque destacado">
+        <i class="fa-solid fa-flag"></i>
+        <h3>Misión</h3>
+        <p>
+          Fomentar la práctica del deporte y la activación física en todas las edades,
+          garantizando espacios seguros, incluyentes y organizados que impulsen
+          hábitos saludables y el desarrollo integral de la población.
+        </p>
+      </div>
+
+      <div class="bloque destacado">
+        <i class="fa-solid fa-eye"></i>
+        <h3>Visión</h3>
+        <p>
+          Consolidar a IMCUFIDE como un instituto sólido, moderno y participativo,
+          reconocido por su impacto positivo en la salud, la disciplina y la
+          convivencia social del municipio.
+        </p>
+      </div>
+
+      <div class="bloque destacado">
+        <i class="fa-solid fa-book-open"></i>
+        <h3>Historia</h3>
+        <p>
+          Fundado en 2010, IMCUFIDE surge como respuesta a la necesidad de estructurar
+          el deporte municipal. Desde entonces ha organizado ligas, torneos,
+          capacitaciones y eventos deportivos que han fortalecido el tejido social.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="objetivos">
+      <h3>Objetivos Institucionales</h3>
+      <ul>
+        <li>Promover la activación física y la salud.</li>
+        <li>Detectar y desarrollar talento deportivo.</li>
+        <li>Organizar competencias y ligas municipales.</li>
+        <li>Fortalecer valores como el respeto y el trabajo en equipo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section class="ubicacion">
+    <h2 class="subtitulo">Ubicación de IMCUFIDE Villa del Carbón</h2>
+
+    <div class="mapa-container">
+      <iframe
+        src="https://www.google.com/maps?q=Villa+del+Carbon+Estado+de+Mexico&hl=es&z=15&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <div class="boton-mapa">
+      <a
+        href="https://www.google.com/maps/dir/?api=1&destination=Villa+del+Carbon+Estado+de+Mexico"
+        target="_blank"
+        class="btn-llegar">
+        🚗 Cómo llegar a IMCUFIDE
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 IMCUFIDE Villa del Carbón</p>
+
+    <div class="redes">
+      <a href="https://www.facebook.com/profile.php?id=61571944791003" target="_blank">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+      <a href="https://www.instagram.com/imcufidevilladelcarbon/" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/3362528596" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- SCRIPT CARRUSEL -->
+<script>
+let index = 0;
+const slides = document.querySelectorAll('.slide');
+
+function mostrarSlide() {
+  slides.forEach(img => img.style.display = 'none');
+  slides[index].style.display = 'block';
+  index = (index + 1) % slides.length;
+}
+
+mostrarSlide();
+setInterval(mostrarSlide, 4000);
+</script>
+
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'extras/nav.html' %}
+{% block title %}Administrar estadísticas{% endblock %}
+
+{% block pag %}
+<h2 class="subtitulo">Tabla de posiciones (Admin)</h2>
+
+<table class="mytable">
+  <thead>
+    <tr>
+      <th>Equipo</th>
+      <th>JJ</th>
+      <th>JG</th>
+      <th>JP</th>
+      <th>Puntos</th>
+      <th>GF</th>
+      <th>GC</th>
+      <th>DIF</th>
+      <th>Faltas</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in datos %}
+    <tr>
+      <td>{{ e.equipos.nombreequipo }}</td>
+      <td>{{ e.jj }}</td>
+      <td>{{ e.jg }}</td>
+      <td>{{ e.jp }}</td>
+      <td>{{ e.puntos }}</td>
+      <td>{{ e.gaf }}</td>
+      <td>{{ e.gc }}</td>
+      <td>{{ e.dif }}</td>
+      <td>{{ e.faltas }}</td>
+      <td>
+        <a href="{% url 'editar_estadisticas' e.id %}" class="btn-filtrar">
+          ✏️ Editar
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

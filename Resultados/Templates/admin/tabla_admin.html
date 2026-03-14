@@ -1,0 +1,105 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Administrar Equipos{% endblock %}
+
+{% block content %}
+
+<h2 class="subtitulo">Administrar Tabla</h2>
+
+<!-- BOTONES SUPERIORES -->
+<div class="acciones-superiores">
+    <a href="{% url 'crear_rama' %}" class="btn-filtrar">➕ Crear Categoria</a>
+    <a href="{% url 'crear_categoria' %}" class="btn-filtrar">➕ Crear Rama</a>
+</div>
+
+<!-- FILTROS -->
+<form method="get" class="opciones">
+    <select name="deporte">
+        <option value="">Deporte</option>
+        {% for d in deportes %}
+        <option value="{{ d.id }}"
+            {% if request.GET.deporte == d.id|stringformat:"s" %}selected{% endif %}>
+            {{ d.nombredeporte }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <select name="categoria">
+        <option value="">Rama</option>
+        {% for c in categorias %}
+        <option value="{{ c.id }}"
+            {% if request.GET.categoria == c.id|stringformat:"s" %}selected{% endif %}>
+            {{ c.nombrecategoria }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <select name="rama">
+        <option value="">Categoria</option>
+        {% for r in ramas %}
+        <option value="{{ r.id }}"
+            {% if request.GET.rama == r.id|stringformat:"s" %}selected{% endif %}>
+            {{ r.nombrerama }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <button class="btn-filtrar">Filtrar</button>
+    
+</form>
+
+<!-- TABLA -->
+<div class="table-container">
+<table class="mytable">
+<thead>
+<tr>
+    <th>#</th>
+    <th>Equipo</th>
+    <th>JJ</th>
+    <th>JG</th>
+    <th>JP</th>
+    <th>GF</th>
+    <th>GC</th>
+    <th>DIF</th>
+    <th>Puntos</th>
+    <th>Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+{% for e in tabla %}
+<tr>
+    <td>{{ e.posicion }}</td>
+    <td>{{ e.equipo }}</td>
+    <td>{{ e.jj }}</td>
+    <td>{{ e.jg }}</td>
+    <td>{{ e.jp }}</td>
+    <td>{{ e.gaf }}</td>
+    <td>{{ e.gc }}</td>
+    <td>{{ e.dif }}</td>
+    <td>{{ e.puntos }}</td>
+    <td>
+    <a href="{% url 'editar_estadisticas' e.id %}" class="btn-filtrar">
+        ✏️ Editar
+    </a>
+
+    <a href="{% url 'eliminar_equipo' e.id %}" class="btn-excel">
+        🗑️ Eliminar
+    </a>
+
+    </td>
+
+</tr>
+{% empty %}
+<tr><td colspan="9">No hay equipos</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<!-- BOTÓN INFERIOR -->
+<div class="acciones-inferiores">
+    <a href="{% url 'crear_equipo' %}" class="btn-filtrar">➕ Crear Equipo</a>
+
+</div>
+
+{% endblock %}

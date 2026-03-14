@@ -1,0 +1,32 @@
+{% load static %}
+{% block pag %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Administrador</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+<div class="login-container">
+  <h2>Acceso Administrador</h2>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Usuario" required>
+    <input type="password" name="password" placeholder="Contraseña" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <a href="{% url 'Inicio' %}" class="btn-regresar">
+  <button type="button">Regresar a usuario</button>
+</a>
+</div>
+
+</body>
+</html>
+{% endblock %}

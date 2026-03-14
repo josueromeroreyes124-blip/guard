@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}IMCUFIDE{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/diseño.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- 🔹 NAV ADMIN SUPERIOR -->
+<nav class="top-navigation">
+  <ul class="menu-principal">
+    <li><a href="{% url 'panel_admin' %}">Panel</a></li>
+    <li><a href="{% url 'admin_equipos' %}">Equipos</a></li>
+    <li><a href="{% url 'admin_ramas' %}">Ramas</a></li>
+    <li><a href="{% url 'Inicio' %}">Salir</a></li>
+  </ul>
+</nav>
+
+<main class="contenido-admin">
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

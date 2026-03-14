@@ -1,0 +1,61 @@
+{% extends 'extras/nav.html' %}
+
+{% load static %}
+
+{% block pag %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Rama</title>
+    <link rel="stylesheet" href="{% static 'css/diseño.css' %}">
+</head>
+<body>
+
+<!-- MENÚ SUPERIOR -->
+<nav class="top-navigation">
+    <ul>
+        <li><a href="{% url 'Inicio' %}">Inicio</a></li>
+        <li><a href="{% url 'TablaInicio' %}">Tabla</a></li>
+    </ul>
+</nav>
+
+<!-- MENÚ LATERAL -->
+<aside class="side-navigation">
+    <ul>
+        <li><a href="{% url 'TablaInicio' %}">Tabla posiciones</a></li>
+    </ul>
+</aside>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+
+    <div class="titulos">Crear Rama</div>
+
+    <div class="formulario">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="campo">
+                <label>Nombre de la rama</label>
+                <input type="text" name="nombrerama" required>
+            </div>
+
+            <div class="campo">
+                <label>Categoría</label>
+                <select name="categoria_id" required>
+                    {% for c in categorias %}
+                        <option value="{{ c.id }}">{{ c.nombrecategoria }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button class="btn-guardar" type="submit">Guardar</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
+{% endblock %}

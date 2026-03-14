@@ -1,0 +1,43 @@
+{% extends 'extras/nav.html' %}
+
+{% load static %}
+
+{% block pag %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Estadística</title>
+    <link rel="stylesheet" href="{% static 'css/diseño.css' %}">
+</head>
+<body>
+
+<h1>Crear estadística</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Equipo:</label>
+    <select name="equipo" required>
+        {% for e in equipos %}
+            <option value="{{ e.id }}">{{ e.nombreequipo }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <input type="number" name="jj" placeholder="JJ" required><br>
+    <input type="number" name="jg" placeholder="JG" required><br>
+    <input type="number" name="jp" placeholder="JP" required><br>
+    <input type="number" name="puntos" placeholder="Puntos" required><br>
+    <input type="number" name="gaf" placeholder="Goles a favor" required><br>
+    <input type="number" name="gc" placeholder="Goles en contra" required><br>
+    <input type="number" name="faltas" placeholder="Faltas" required><br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<br>
+<a href="{% url 'TablaInicio' %}">Volver</a>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "admin/base_admin.html" %}
+
+{% block content %}
+<h2>Crear Equipo</h2>
+
+<form method="post" class="form-admin">
+  {% csrf_token %}
+
+  <label>Nombre del equipo</label>
+  <input type="text" name="nombreequipo" required>
+
+  <label>Deporte</label>
+  <select name="deporte" required>
+    <option value="">Seleccione</option>
+    {% for d in deportes %}
+      <option value="{{ d.iddeporte }}">{{ d.nombredeporte }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Rama</label>
+  <select name="categoria" required>
+    <option value="">Seleccione</option>
+    {% for c in categorias %}
+      <option value="{{ c.id }}">{{ c.nombrecategoria }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Categoria</label>
+  <select name="rama" required>
+    <option value="">Seleccione</option>
+    {% for r in ramas %}
+      <option value="{{ r.id }}">{{ r.nombrerama }}</option>
+    {% endfor %}
+  </select>
+
+  <button type="submit" class="btn-filtrar">Guardar</button>
+  <a href="{% url 'admin_tabla' %}" class="btn-cancelar">Cancelar</a>
+</form>
+{% endblock %}

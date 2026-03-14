@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="admin-container">
+
+  <h1>Administrar Ramas y Categorías</h1>
+
+  <div class="acciones-superiores">
+    <a href="{% url 'crear_rama' %}" class="btn-filtrar">➕ Crear Rama</a>
+    <a href="{% url 'crear_categoria' %}" class="btn-filtrar">➕ Crear Categoría</a>
+  </div>
+
+  <h2>Ramas</h2>
+  <table class="tabla-admin">
+    <tr>
+      <th>Nombre</th>
+      <th>Categoría</th>
+      <th>Acciones</th>
+    </tr>
+
+    {% for r in ramas %}
+    <tr>
+      <td>{{ r.nombrerama }}</td>
+      <td>{{ r.pertenencia.nombrecategoria }}</td>
+      <td>
+        <a href="{% url 'editar_rama' r.id %}">✏️ Editar</a>
+        <a href="{% url 'eliminar_rama' r.id %}">🗑 Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</div>
+{% endblock %}

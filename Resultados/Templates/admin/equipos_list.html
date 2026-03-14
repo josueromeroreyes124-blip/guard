@@ -1,0 +1,59 @@
+{% extends "extras/nav.html" %}
+
+{% block title %}Administrar Equipos{% endblock %}
+
+{% block pag %}
+<h2 class="subtitulo">Administración de Equipos</h2>
+
+<!-- FILTROS -->
+<div class="opciones">
+  <select>
+    <option>Rama</option>
+  </select>
+
+  <select>
+    <option>Categoría</option>
+  </select>
+
+  <button class="btn-filtrar">Filtrar</button>
+</div>
+
+<!-- BOTONES SUPERIORES -->
+<div style="margin: 20px 0; display:flex; gap:15px;">
+  <a href="{% url 'crear_equipo' %}" class="btn-filtrar">➕ Nuevo Equipo</a>
+  <a href="{% url 'crear_rama' %}" class="btn-excel">➕ Crear Rama</a>
+  <a href="{% url 'crear_categoria' %}" class="btn-excel">➕ Crear Categoría</a>
+</div>
+
+<!-- TABLA -->
+<div class="table-container">
+<table class="mytable">
+  <thead>
+    <tr>
+      <th>Equipo</th>
+      <th>PJ</th>
+      <th>PG</th>
+      <th>PP</th>
+      <th>Puntos</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for equipo in equipos %}
+    <tr>
+      <td>{{ equipo.nombre }}</td>
+      <td>{{ equipo.pj }}</td>
+      <td>{{ equipo.pg }}</td>
+      <td>{{ equipo.pp }}</td>
+      <td>{{ equipo.puntos }}</td>
+      <td>
+        <a href="{% url 'editar_equipo' equipo.id %}">✏️</a>
+        <a href="{% url 'eliminar_equipo' equipo.id %}">🗑️</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% endblock %}

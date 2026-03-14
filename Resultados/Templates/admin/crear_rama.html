@@ -1,0 +1,22 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+
+<h2>Crear Categoria</h2>
+
+<form method="post" class="form-admin">
+  {% csrf_token %}
+
+  <input type="text" name="nombre" placeholder="Nombre de la Categoria" required>
+
+  <select name="categoria" required>
+    <option value="">-- Selecciona rama --</option>
+    {% for c in categorias %}
+      <option value="{{ c.id }}">{{ c.nombrecategoria }}</option>
+    {% endfor %}
+  </select>
+
+  <button class="btn-filtrar">Guardar</button>
+  <a href="{% url 'admin_tabla' %}" class="btn-cancelar">Cancelar</a>
+</form>
+
+{% endblock %}

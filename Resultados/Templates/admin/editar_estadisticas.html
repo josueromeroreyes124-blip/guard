@@ -1,0 +1,67 @@
+{% extends "admin/base_admin.html" %}
+
+{% block content %}
+<div class="contenido editar-estadisticas">
+
+  <h2>Editar estadísticas - {{ equipo.nombreequipo }}</h2>
+
+  <form method="post" class="form-admin">
+    {% csrf_token %}
+
+    <!-- PARTIDOS -->
+    <div class="stats-group">
+      <h4 class="stats-title">Partidos</h4>
+
+      <div class="stats-field">
+        <label for="jj">JJ – Juegos jugados</label>
+        <input type="number" id="jj" name="jj" value="{{ est.jj }}">
+      </div>
+
+      <div class="stats-field">
+        <label for="jg">JG – Juegos ganados</label>
+        <input type="number" id="jg" name="jg" value="{{ est.jg }}">
+      </div>
+
+      <div class="stats-field">
+        <label for="jp">JP – Juegos perdidos</label>
+        <input type="number" id="jp" name="jp" value="{{ est.jp }}">
+      </div>
+    </div>
+
+    <!-- GOLES -->
+    <div class="stats-group">
+      <h4 class="stats-title">Goles</h4>
+
+      <div class="stats-field">
+        <label for="gf">GF – Goles a favor</label>
+        <input type="number" id="gf" name="gaf" value="{{ est.gaf }}">
+      </div>
+
+      <div class="stats-field">
+        <label for="gc">GC – Goles en contra</label>
+        <input type="number" id="gc" name="gc" value="{{ est.gc }}">
+      </div>
+
+      <div class="stats-field">
+        <label for="dif">DIF – Diferencia de goles</label>
+        <input type="number" id="dif" name="dif" value="{{ est.dif }}">
+      </div>
+    </div>
+
+    <!-- PUNTOS -->
+    <div class="stats-group">
+      <h4 class="stats-title">Puntos</h4>
+
+      <div class="stats-field">
+        <label for="puntos">Puntos totales</label>
+        <input type="number" id="puntos" name="puntos" value="{{ est.puntos }}">
+      </div>
+    </div>
+
+    <!-- BOTONES -->
+    <button type="submit" class="btn-filtrar">Guardar cambios</button>
+    <a href="{% url 'admin_tabla' %}" class="btn-cancelar">Cancelar</a>
+
+  </form>
+</div>
+{% endblock %}

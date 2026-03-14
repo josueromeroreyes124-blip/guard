@@ -1,0 +1,173 @@
+/* ===============================
+   CONTENEDOR GENERAL
+================================ */
+
+.all{
+    max-width: 1150px;
+    margin: auto;
+    padding: 10px 20px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.texto-izquierda {
+    text-align: left;
+}
+
+/*=====================================
+        BODY GENERAL
+====================================*/
+body{
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: rgb(247, 244, 240);
+    color: #222;
+}
+/* ===============================
+   NAVIGATION
+================================ */
+
+.navigation{
+    background: #1E90FF;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.navigation ul{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.navigation ul li{
+     list-style: none;
+    font-family: Poppins SemiBold;
+}
+
+.navigation ul li a{
+    color: #000;
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 15px 25px;
+    display: block;
+}
+
+.navigation ul li a:hover{
+    background-color: #ff8400;
+    color: white;
+    transition: 0.4s ease;
+}
+/*============================
+        SELEC
+===========================*/
+
+.selecc{
+    background: rgb(156, 80, 255);
+    padding: 5px 0px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.selecc a{
+    color:white;
+}
+
+.selecc a:hover{
+    color:rgb(255, 255, 255);
+    font-size: x-large;
+}
+
+.textinp{
+    background: rgb(219, 183, 189);
+    padding: 10px;
+    text-align: center;
+}
+
+.btn{
+    background: rgb(16, 199, 245);
+    padding: 10px 15px;
+    font-size:x-large ;
+}
+/*============================================
+TITULOS
+============================================*/
+.Titulos{
+    background-color: rgb(221, 221, 221); 
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: bold;
+    font-size: large;
+    width: 100%;
+}
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 35px;
+    font-size: 1rem;
+    font-family: Roboto Regular;
+}
+/*============================================
+        NNN
+============================================*/
+
+
+
+.mytable{
+    background-color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    border: 1px solid rgba(187, 187, 187, 0.671);
+}
+
+.mytable a{
+color: black;
+}
+
+thead{
+    background-color: rgb(189, 189, 189);
+    padding: 2px;
+}
+
+td{
+    padding:2px;
+}
+
+.opciones{
+    display: flex;
+    float: left;
+    padding: 2%;
+}
+
+select{
+    margin-right: 1%;
+    background-color: #f3f3f3;
+    border-radius: 8px;
+    border:rgba(187, 187, 187, 0.671) 1px solid;
+    font-size: medium;
+}
+
+.Seccion{
+    background-color: #fdfcfc;
+    border-radius: 8px;
+    display: grid;
+}
+
+.titulos{
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: bold;
+    font-size: x-large;
+}
+
+.botones{
+    display: flex;
+    padding:2%;
+    justify-content: space-between;
+}
+
+.botones button{
+background-color:#f3f3f3 ;
+border:rgba(187, 187, 187, 0.671) 1px solid ;
+color: black;
+border-radius: 8px;
+font-size: medium;
+}
+
+.botones button:hover{
+background-color:rgb(44, 153, 255) ;
+cursor: pointer;
+transition: 0.5s;
+}

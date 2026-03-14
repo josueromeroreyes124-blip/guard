@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{% block title %}IMCUFIDE{% endblock %}</title>
+
+  <!-- ESTILOS -->
+  <link rel="stylesheet" href="{% static 'css/diseño.css' %}">
+
+  <!-- FUENTES -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- ICONOS -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<button class="hamburger solo-movil" onclick="toggleSide()">☰</button>
+
+<nav class="top-navigation solo-pc">
+  <ul class="menu-principal">
+    <li><a href="{% url 'Inicio' %}">🏠IMCUFIDE-CARBONPLAY </a></li>
+    <li><a href="{% url 'TablaInicio' %}">📈Resultados</a></li>
+    
+    
+    
+    <li><a href=" https://s2p4rdk9-8000.use2.devtunnels.ms/convocatorias/">✍️Convocatorias</a></li><!--Convocatorias-->
+    <li><a href="https://f1hskzq6-9000.usw3.devtunnels.ms/ ">📅Calendario de encuentros</a></li><!--Calendario de encuentros-->
+    <li><a href="https://qz3w4ctm-4000.use2.devtunnels.ms/">🧾Registro</a></li><!--Inscripcion de equipos y jugadores/Registro -->
+    <li><a href="https://ljbr0kj8-8000.usw3.devtunnels.ms/">Ayuda</a></li>
+  </ul>
+
+  <div class="user-menu">
+    <button class="user-btn" onclick="toggleUser()">☰</button>
+    <div class="dropdown" id="userDropdown">
+      <a href="{% url 'login' %}">👤Login</a>
+    </div>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay" onclick="closeSide()"></div>
+
+<nav class="side-navigation" id="sideNav">
+  <ul>
+    
+
+    <li class="solo-movil"><a href="{% url 'Inicio' %}">🏠IMCUFIDE-CARBONPLAY</a></li>
+    <li class="solo-movil"><a href="{% url 'TablaInicio' %}">📈Resultados</a></li>
+    <li><a href=" https://s2p4rdk9-8000.use2.devtunnels.ms/convocatorias/">✍️Convocatorias</a></li>
+    <li><a href="https://f1hskzq6-9000.usw3.devtunnels.ms/ ">📅Calendario de encuentros</a></li>
+    <li><a href="https://qz3w4ctm-4000.use2.devtunnels.ms/">🧾Registro</a></li>
+    <li><a href="https://ljbr0kj8-8000.usw3.devtunnels.ms/">Ayuda</a></li>
+    
+    <li class="solo-movil"><a href="{% url 'login' %}">👤Login</a></li>
+  </ul>
+</nav>
+
+<main class="contenido">
+  {% block pag %}{% endblock %}
+</main>
+
+<script>
+function toggleSide() {
+  document.getElementById("sideNav").classList.toggle("show");
+  document.getElementById("overlay").classList.toggle("active");
+}
+function closeSide() {
+  document.getElementById("sideNav").classList.remove("show");
+  document.getElementById("overlay").classList.remove("active");
+}
+function toggleUser() {
+  document.getElementById("userDropdown").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
